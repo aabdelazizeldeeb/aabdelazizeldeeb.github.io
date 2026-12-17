@@ -48,7 +48,7 @@ const Resume = () => {
               <ul style={{ color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <li><strong style={{ color: '#fff' }}>Arabic:</strong> Native</li>
                 <li><strong style={{ color: '#fff' }}>English:</strong> Very Good</li>
-                <li><strong style={{ color: '#fff' }}>French:</strong> Good</li>
+                <li><strong style={{ color: '#fff' }}>French:</strong> Familiar</li>
               </ul>
             </div>
           </div>
