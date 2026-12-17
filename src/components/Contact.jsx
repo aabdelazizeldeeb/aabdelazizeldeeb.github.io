@@ -58,7 +58,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 style={{ color: '#fff' }}>Email</h4>
-                  <p style={{ color: 'var(--text-secondary)' }}>A.AbdelazizEldeeb@gmail.com</p>
+                  <p style={{ color: 'var(--text-secondary)' }}><a href="mailto:A.AbdelazizEldeeb@gmail.com">A.AbdelazizEldeeb@gmail.com</a></p>
                 </div>
               </div>
               
@@ -68,7 +68,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 style={{ color: '#fff' }}>WhatsApp / Phone</h4>
-                  <p style={{ color: 'var(--text-secondary)' }}>+20 150 066 2221</p>
+                  <p style={{ color: 'var(--text-secondary)' }}><a href="tel:+201500662221">+20 150 066 2221</a></p>
                 </div>
               </div>
               
@@ -84,26 +84,35 @@ const Contact = () => {
             </div>
             
             <div style={{ display: 'flex', gap: '1rem', marginTop: '3rem' }}>
-              <a href="https://wa.me/201500662221" target="_blank" rel="noreferrer" style={{ background: 'rgba(255,255,255,0.05)', padding: '0.8rem', borderRadius: '50%', color: '#fff', transition: 'all 0.3s ease' }} onMouseOver={e => e.currentTarget.style.background = '#25D366'} onMouseOut={e => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}>
+              <a href="https://wa.me/201500662221" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp" style={{ background: 'rgba(255,255,255,0.05)', padding: '0.8rem', borderRadius: '50%', color: '#fff', transition: 'all 0.3s ease' }} onMouseOver={e => e.currentTarget.style.background = '#25D366'} onMouseOut={e => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}>
                 <WhatsappIcon size={20} />
               </a>
-              <a href="https://www.linkedin.com/in/aabdelazizeldeeb/" target="_blank" rel="noreferrer" style={{ background: 'rgba(255,255,255,0.05)', padding: '0.8rem', borderRadius: '50%', color: '#fff', transition: 'all 0.3s ease' }} onMouseOver={e => e.currentTarget.style.background = '#0A66C2'} onMouseOut={e => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}>
+              <a href="https://www.linkedin.com/in/aabdelazizeldeeb/" target="_blank" rel="noreferrer" aria-label="Ahmed Abdelaziz on LinkedIn" title="LinkedIn" style={{ background: 'rgba(255,255,255,0.05)', padding: '0.8rem', borderRadius: '50%', color: '#fff', transition: 'all 0.3s ease' }} onMouseOver={e => e.currentTarget.style.background = '#0A66C2'} onMouseOut={e => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}>
                 <LinkedinIcon size={20} />
               </a>
-              <a href="https://facebook.com/a.abdelazizeldeeb/" target="_blank" rel="noreferrer" style={{ background: 'rgba(255,255,255,0.05)', padding: '0.8rem', borderRadius: '50%', color: '#fff', transition: 'all 0.3s ease' }} onMouseOver={e => e.currentTarget.style.background = '#1877F2'} onMouseOut={e => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}>
+              <a href="https://facebook.com/a.abdelazizeldeeb/" target="_blank" rel="noreferrer" aria-label="Ahmed Abdelaziz on Facebook" title="Facebook" style={{ background: 'rgba(255,255,255,0.05)', padding: '0.8rem', borderRadius: '50%', color: '#fff', transition: 'all 0.3s ease' }} onMouseOver={e => e.currentTarget.style.background = '#1877F2'} onMouseOut={e => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}>
                 <FacebookIcon size={20} />
               </a>
             </div>
           </div>
           
-          <form className="glass-panel stagger-3" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <form className="glass-panel stagger-3" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', color: '#fff' }}>Send a Message</h3>
-            
-            <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Your Name" style={{ width: "100%", padding: "1rem", background: "rgba(0,0,0,0.3)", border: "1px solid var(--glass-border)", borderRadius: "8px", color: "#fff", outline: "none" }} />
-            <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Your Email" style={{ width: "100%", padding: "1rem", background: "rgba(0,0,0,0.3)", border: "1px solid var(--glass-border)", borderRadius: "8px", color: "#fff", outline: "none" }} />
-            <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Message" rows="5" style={{ width: "100%", padding: "1rem", background: "rgba(0,0,0,0.3)", border: "1px solid var(--glass-border)", borderRadius: "8px", color: "#fff", outline: "none", resize: "vertical" }}></textarea>
-            
-            <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }} onClick={(e) => { e.preventDefault(); window.location.href = 'mailto:A.AbdelazizEldeeb@gmail.com'; }}>
+
+            <div>
+              <label htmlFor="contact-name" style={{ display: 'block', marginBottom: '0.5rem', color: '#fff' }}>Your Name</label>
+              <input id="contact-name" type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Your Name" autoComplete="name" required style={{ width: "100%", padding: "1rem", background: "rgba(0,0,0,0.3)", border: "1px solid var(--glass-border)", borderRadius: "8px", color: "#fff" }} />
+            </div>
+            <div>
+              <label htmlFor="contact-email" style={{ display: 'block', marginBottom: '0.5rem', color: '#fff' }}>Your Email</label>
+              <input id="contact-email" type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Your Email" autoComplete="email" required style={{ width: "100%", padding: "1rem", background: "rgba(0,0,0,0.3)", border: "1px solid var(--glass-border)", borderRadius: "8px", color: "#fff" }} />
+            </div>
+            <div>
+              <label htmlFor="contact-message" style={{ display: 'block', marginBottom: '0.5rem', color: '#fff' }}>Message</label>
+              <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} placeholder="Message" rows="5" required style={{ width: "100%", padding: "1rem", background: "rgba(0,0,0,0.3)", border: "1px solid var(--glass-border)", borderRadius: "8px", color: "#fff", resize: "vertical" }}></textarea>
+            </div>
+
+            <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }}>
               Send Message
             </button>
           </form>

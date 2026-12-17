@@ -267,3 +267,53 @@ img, video {
   border-color: var(--accent-gold);
   box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
 }
+
+/* Fixed-header anchor offset + keyboard focus */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.marquee-wrapper:focus-within .marquee-content {
+  animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal,
+  .reveal .stagger-1,
+  .reveal .stagger-2,
+  .reveal .stagger-3,
+  .reveal .stagger-4 {
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-content {
+    animation: none;
+  }
+}

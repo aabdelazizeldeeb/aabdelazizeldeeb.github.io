@@ -19,7 +19,7 @@ const Resume = () => {
                 Professional Summary
               </h3>
               <p style={{ fontSize: '1rem', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
-                Senior Technical Office & Design Specialist with over 5 years of specialized experience in electrical busbar manufacturing and power distribution systems, complemented by a strong foundation in data analysis and automation. Experienced in managing the full technical project lifecycle, including preliminary 2D/3D design, shop drawings, BOQs, MTOs, material submittals, CNC fabrication coordination, production follow-up, and delivery documentation. Demonstrated ability to improve engineering workflows, reducing calculation time by 70% and fabrication scrap and material waste by 20%.
+                Senior Technical Office & Design Specialist and Acting Team Leader with over 5 years of specialized experience in electrical busbar manufacturing and power distribution systems, complemented by a strong foundation in data analysis and automation. Experienced in managing the full technical project lifecycle, including preliminary 2D/3D design, shop drawings, BOQs, MTOs, material submittals, CNC fabrication coordination, production follow-up, and delivery documentation. Demonstrated ability to improve engineering workflows, reducing calculation time by 70% and fabrication scrap and material waste by 20%.
               </p>
             </div>
 
@@ -29,7 +29,7 @@ const Resume = () => {
                 Technical & Digital Tools
               </h3>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: 'var(--text-secondary)' }}>
-                <li><strong style={{ color: '#fff' }}>Engineering & Design:</strong> AutoCAD, Autodesk Inventor, Revit, 3ds Max.</li>
+                <li><strong style={{ color: '#fff' }}>Engineering & Design:</strong> AutoCAD, Autodesk Inventor, 3ds Max, Revit (working knowledge).</li>
                 <li><strong style={{ color: '#fff' }}>Data & Automation:</strong> Advanced Excel, Dynamic Computational Models, Power BI.</li>
                 <li><strong style={{ color: '#fff' }}>Manufacturing:</strong> CNC & Router Fabrication Layout Tools, Production Coordination.</li>
                 <li><strong style={{ color: '#fff' }}>Additional Tech Skills:</strong> Internal Tool Development (HTML, CSS, JavaScript, Tauri Framework).</li>
@@ -56,7 +56,7 @@ const Resume = () => {
           {/* Right Column: Experience */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <div className="glass-panel stagger-2" style={{ padding: '2rem', border: '1px solid var(--accent-gold)', background: 'rgba(212, 175, 55, 0.05)' }}>
-              <h3 style={{ fontSize: '1.8rem', color: '#fff', marginBottom: '0.5rem' }}>Senior Technical Office & Design Specialist</h3>
+              <h3 style={{ fontSize: '1.8rem', color: '#fff', marginBottom: '0.5rem' }}>Senior Technical Office & Design Specialist | Acting Team Leader</h3>
               <p style={{ fontSize: '1rem', color: 'var(--accent-gold)', marginBottom: '1.5rem', fontWeight: 500 }}>
                 Power Busbar for Electrical Industries | Aug 2021 – Present
               </p>
@@ -64,7 +64,7 @@ const Resume = () => {
                 <li>Lead and mentor a team of engineers, reviewing technical and production drawings, assigning tasks, and ensuring adherence to project deadlines and quality standards.</li>
                 <li>Directed the complete technical project lifecycle, from preliminary 2D/3D design and shop drawings through production coordination and final dispatch review.</li>
                 <li>Developed advanced dynamic computational models in Excel to automate comprehensive engineering and fabrication calculations, reducing overall calculation time by 70%.</li>
-                <li>Ensured rigorous compliance with international IEC standards, developing highly competitive busbar systems.</li>
+                <li>Design busbar systems in line with applicable IEC standards, covering routing, enclosure protection requirements, and resolution of site discrepancies.</li>
                 <li>Optimized raw material utilization and CNC routing layouts for copper and aluminum fabrication, reducing fabrication scrap and material waste by 20%.</li>
                 <li>Approved realistic 3D visual content and technical product catalogs using 3ds Max.</li>
               </ul>
@@ -85,7 +85,6 @@ const Resume = () => {
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: 'var(--text-secondary)', paddingLeft: '1rem', listStyleType: 'circle' }}>
                 <li>Analyzed financial data and prepared management reports using advanced Excel functions and data analysis techniques.</li>
                 <li>Structured and consolidated complex multi-file datasets, performing extensive data cleaning to improve data accuracy and consistency.</li>
-                <li>Prepared and filed tax returns in accordance with applicable tax laws and regulatory requirements.</li>
               </ul>
             </div>
           </div>

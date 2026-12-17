@@ -34,7 +34,7 @@ const Navbar = () => {
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 
         <a href="#home" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-          <img src={logoPic} alt="Logo" style={{ width: '45px', height: '45px', borderRadius: '8px', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.1)' }} />
+          <img src={logoPic} alt="Ahmed Abdelaziz logo" style={{ width: '45px', height: '45px', borderRadius: '8px', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.1)' }} />
         </a>
 
         <div style={{ display: 'none' }} className="desktop-nav">
@@ -64,7 +64,10 @@ const Navbar = () => {
         </div>
         
         {/* Mobile Nav Toggle */}
-        <button 
+        <button
+          type="button"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
           className="mobile-nav-toggle"
           style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

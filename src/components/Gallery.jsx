@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Camera, Layers, ShieldCheck, PenTool, LayoutTemplate, Box, X } from 'lucide-react';
+import { Camera, Layers, ShieldCheck, PenTool, LayoutTemplate, Box, X, Play } from 'lucide-react';
 
 // Dynamically import all images and videos from the subfolders
 const imports = import.meta.glob('../assets/Images/3D Design/**/*.{webp,webm}', { eager: true });
@@ -8,7 +8,14 @@ const imports = import.meta.glob('../assets/Images/3D Design/**/*.{webp,webm}', 
 // Helper to format filenames into readable titles
 const formatTitle = (path) => {
   const filename = path.split('/').pop().split('.')[0];
-  return filename.replace(/_/g, ' ').replace(/-/g, ' ');
+  return filename
+    .replace(/AirPort/g, 'Airport')
+    .replace(/[_-]+/g, ' ')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/([a-z])([0-9])/g, '$1 $2')
+    .replace(/\s+/g, ' ')
+    .trim();
 };
 
 // Process all imports into items
@@ -96,32 +103,53 @@ const Gallery = () => {
         {/* Masonry-like Grid */}
         <div style={{ 
           display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', 
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', 
           gap: '1.5rem' 
         }}>
           {filteredItems.map((item, index) => (
-            <div 
-              key={item.src} 
-              className="glass-panel" 
+            <div
+              key={item.src}
+              className="glass-panel"
+              role="button"
+              tabIndex={0}
+              aria-label={`Open ${item.title}${item.isVideo ? ' video' : ' image'}`}
               style={{ padding: '0.5rem', overflow: 'hidden', cursor: 'zoom-in' }}
               onClick={() => setSelectedMedia(item)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedMedia(item);
+                }
+              }}
             >
               <div style={{ height: '280px', width: '100%', overflow: 'hidden', borderRadius: '12px', position: 'relative' }}>
                 
                 {item.isVideo ? (
-                  <video 
-                    src={item.src} 
-                    autoPlay 
-                    loop 
-                    muted 
-                    playsInline
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                  />
+                  <>
+                    <video
+                      src={item.src}
+                      preload="metadata"
+                      muted
+                      playsInline
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                    <span aria-hidden="true" style={{
+                      position: 'absolute', top: '1rem', right: '1rem',
+                      display: 'flex', alignItems: 'center', gap: '0.35rem',
+                      background: 'rgba(0,0,0,0.72)', color: '#fff',
+                      padding: '0.35rem 0.65rem', borderRadius: '999px',
+                      fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.5px'
+                    }}>
+                      <Play size={14} /> VIDEO
+                    </span>
+                  </>
                 ) : (
-                  <img 
-                    src={item.src} 
-                    alt={item.title} 
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }} 
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
                     onMouseOver={e => e.currentTarget.style.transform = 'scale(1.08)'}
                     onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'}
                   />
@@ -161,7 +189,9 @@ const Gallery = () => {
             style={{ position: 'relative', maxWidth: '100%', maxHeight: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
             onClick={e => e.stopPropagation()} 
           >
-            <button 
+            <button
+              type="button"
+              aria-label="Close preview"
               onClick={() => setSelectedMedia(null)}
               style={{
                 position: 'absolute', top: '-40px', right: '0', background: 'transparent',
@@ -173,10 +203,12 @@ const Gallery = () => {
             </button>
             
             {selectedMedia.isVideo ? (
-              <video 
-                src={selectedMedia.src} 
-                autoPlay 
-                controls 
+              <video
+                src={selectedMedia.src}
+                autoPlay
+                muted
+                playsInline
+                controls
                 style={{ maxWidth: '90vw', maxHeight: '80vh', borderRadius: '8px', boxShadow: '0 10px 40px rgba(0,0,0,0.5)' }} 
               />
             ) : (
