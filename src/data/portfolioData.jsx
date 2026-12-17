@@ -26,7 +26,7 @@ export const navLinks = [
 
 export const skills = [
   { name: 'Technical Office & Design', icon: <PenTool size={32} color="var(--accent-gold)" />, desc: 'Shop Drawings, MTO/BOQ Preparation, Sheet Metal Design, and CNC Cutting Coordination.' },
-  { name: '3D Modeling & CAD', icon: <Box size={32} color="var(--accent-blue)" />, desc: 'AutoCAD, Inventor, and 3ds Max for electrical busbar systems, with working knowledge of Revit.' },
+  { name: '3D Modeling & CAD', icon: <Box size={32} color="var(--accent-blue)" />, desc: 'AutoCAD and 3ds Max for electrical busbar systems, with working knowledge of Inventor and Revit.' },
   { name: 'Data & Automation', icon: <Database size={32} color="#10b981" />, desc: 'Power BI, Advanced Excel Modeling, and internal tools (HTML, CSS, JS, Tauri).' }
 ];
 

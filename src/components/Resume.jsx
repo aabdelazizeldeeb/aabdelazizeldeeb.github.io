@@ -29,7 +29,7 @@ const Resume = () => {
                 Technical & Digital Tools
               </h3>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: 'var(--text-secondary)' }}>
-                <li><strong style={{ color: '#fff' }}>Engineering & Design:</strong> AutoCAD, Autodesk Inventor, 3ds Max, Revit (working knowledge).</li>
+                <li><strong style={{ color: '#fff' }}>Engineering & Design:</strong> AutoCAD, 3ds Max, Autodesk Inventor & Revit (working knowledge).</li>
                 <li><strong style={{ color: '#fff' }}>Data & Automation:</strong> Advanced Excel, Dynamic Computational Models, Power BI.</li>
                 <li><strong style={{ color: '#fff' }}>Manufacturing:</strong> CNC & Router Fabrication Layout Tools, Production Coordination.</li>
                 <li><strong style={{ color: '#fff' }}>Additional Tech Skills:</strong> Internal Tool Development (HTML, CSS, JavaScript, Tauri Framework).</li>
