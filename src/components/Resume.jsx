@@ -1,5 +1,37 @@
 import React from 'react';
 
+const jobs = [
+  {
+    when: 'Aug 2021 – Present',
+    title: 'Senior Technical Office & Design Specialist | Acting Team Leader',
+    place: 'Power Busbar for Electrical Industries',
+    current: true,
+    points: [
+      'Lead and mentor a team of engineers, reviewing technical and production drawings, assigning tasks, and ensuring adherence to project deadlines and quality standards.',
+      'Directed the complete technical project lifecycle, from preliminary 2D/3D design and shop drawings through production coordination and final dispatch review.',
+      'Developed advanced dynamic computational models in Excel to automate comprehensive engineering and fabrication calculations, reducing overall calculation time by 70%.',
+      'Design busbar systems in line with applicable IEC standards, covering routing, enclosure protection requirements, and resolution of site discrepancies.',
+      'Optimized raw material utilization and CNC routing layouts for copper and aluminum fabrication, reducing fabrication scrap and material waste by 20%.',
+      'Approved realistic 3D visual content and technical product catalogs using 3ds Max.',
+    ],
+  },
+  {
+    when: 'March 2020 – July 2021',
+    title: 'Military Service',
+    place: 'Egyptian Armed Forces',
+    points: [],
+  },
+  {
+    when: 'Dec 2018 – Feb 2020',
+    title: 'Accountant & Data Analyst',
+    place: 'Rihana for Agriculture Investment',
+    points: [
+      'Analyzed financial data and prepared management reports using advanced Excel functions and data analysis techniques.',
+      'Structured and consolidated complex multi-file datasets, performing extensive data cleaning to improve data accuracy and consistency.',
+    ],
+  },
+];
+
 const Resume = () => {
   return (
     <section id="resume" className="section reveal" style={{ background: 'rgba(255,255,255,0.01)' }}>
@@ -8,89 +40,92 @@ const Resume = () => {
         <p className="stagger-2" style={{ textAlign: 'center', color: 'var(--text-secondary)', marginBottom: '4rem' }}>
           A summary of my professional journey, skills, and educational background.
         </p>
-        
-        <div className="grid grid-cols-2" style={{ gap: '3rem', alignItems: 'start' }}>
-          
-          {/* Left Column */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {/* Summary */}
-            <div className="glass-panel stagger-3" style={{ padding: '2rem' }}>
-              <h3 style={{ fontSize: '1.5rem', color: 'var(--accent-gold)', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                Professional Summary
-              </h3>
-              <p style={{ fontSize: '1rem', lineHeight: '1.7', color: 'var(--text-secondary)' }}>
-                Senior Technical Office & Design Specialist and Acting Team Leader with over 5 years of specialized experience in electrical busbar manufacturing and power distribution systems, complemented by a strong foundation in data analysis and automation. Experienced in managing the full technical project lifecycle, including preliminary 2D/3D design, shop drawings, BOQs, MTOs, material submittals, CNC fabrication coordination, production follow-up, and delivery documentation. Demonstrated ability to improve engineering workflows, reducing calculation time by 70% and fabrication scrap and material waste by 20%.
-              </p>
-            </div>
 
-            {/* Core Expertise & Software */}
-            <div className="glass-panel stagger-4" style={{ padding: '2rem' }}>
-              <h3 style={{ fontSize: '1.5rem', color: 'var(--accent-gold)', marginBottom: '1.5rem' }}>
-                Technical & Digital Tools
-              </h3>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: 'var(--text-secondary)' }}>
-                <li><strong style={{ color: '#fff' }}>Engineering & Design:</strong> AutoCAD, 3ds Max, Autodesk Inventor & Revit (working knowledge).</li>
-                <li><strong style={{ color: '#fff' }}>Data & Automation:</strong> Advanced Excel, Dynamic Computational Models, Power BI.</li>
-                <li><strong style={{ color: '#fff' }}>Manufacturing:</strong> CNC & Router Fabrication Layout Tools, Production Coordination.</li>
-                <li><strong style={{ color: '#fff' }}>Additional Tech Skills:</strong> Internal Tool Development (HTML, CSS, JavaScript, Tauri Framework).</li>
-              </ul>
-            </div>
-            
-            {/* Education & Languages */}
-            <div className="glass-panel stagger-3" style={{ padding: '2rem' }}>
-              <h3 style={{ fontSize: '1.5rem', color: 'var(--accent-gold)', marginBottom: '1.5rem' }}>
-                Education & Languages
-              </h3>
-              <div style={{ marginBottom: '1.5rem' }}>
-                <h4 style={{ fontSize: '1.2rem', color: '#fff' }}>Bachelor of Law</h4>
-                <p style={{ color: 'var(--text-secondary)' }}>Sadat City University | 2015 – 2019</p>
+        {/* Experience timeline */}
+        <div className="timeline stagger-3">
+          {jobs.map((job) => (
+            <div className="timeline-item" key={job.title}>
+              <div className="timeline-when">{job.when}</div>
+              <div className={`glass-panel timeline-card${job.current ? ' current' : ''}`}>
+                <h3>{job.title}</h3>
+                <p className="timeline-place">{job.place}</p>
+                {job.points.length > 0 && (
+                  <ul>
+                    {job.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
-              <ul style={{ color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <li><strong style={{ color: '#fff' }}>Arabic:</strong> Native</li>
-                <li><strong style={{ color: '#fff' }}>English:</strong> Very Good</li>
-                <li><strong style={{ color: '#fff' }}>French:</strong> Familiar</li>
-              </ul>
             </div>
+          ))}
+        </div>
+
+        {/* Education & Languages */}
+        <div className="glass-panel stagger-3" style={{ padding: '2rem', marginTop: '3rem' }}>
+          <h3 style={{ fontSize: '1.5rem', color: 'var(--accent-gold)', marginBottom: '1.5rem' }}>
+            Education & Languages
+          </h3>
+          <div style={{ marginBottom: '1.5rem' }}>
+            <h4 style={{ fontSize: '1.2rem', color: '#fff' }}>Bachelor of Law</h4>
+            <p style={{ color: 'var(--text-secondary)' }}>Sadat City University | 2015 – 2019</p>
           </div>
-
-          {/* Right Column: Experience */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            <div className="glass-panel stagger-2" style={{ padding: '2rem', border: '1px solid var(--accent-gold)', background: 'rgba(212, 175, 55, 0.05)' }}>
-              <h3 style={{ fontSize: '1.8rem', color: '#fff', marginBottom: '0.5rem' }}>Senior Technical Office & Design Specialist | Acting Team Leader</h3>
-              <p style={{ fontSize: '1rem', color: 'var(--accent-gold)', marginBottom: '1.5rem', fontWeight: 500 }}>
-                Power Busbar for Electrical Industries | Aug 2021 – Present
-              </p>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: 'var(--text-secondary)', paddingLeft: '1rem', listStyleType: 'circle' }}>
-                <li>Lead and mentor a team of engineers, reviewing technical and production drawings, assigning tasks, and ensuring adherence to project deadlines and quality standards.</li>
-                <li>Directed the complete technical project lifecycle, from preliminary 2D/3D design and shop drawings through production coordination and final dispatch review.</li>
-                <li>Developed advanced dynamic computational models in Excel to automate comprehensive engineering and fabrication calculations, reducing overall calculation time by 70%.</li>
-                <li>Design busbar systems in line with applicable IEC standards, covering routing, enclosure protection requirements, and resolution of site discrepancies.</li>
-                <li>Optimized raw material utilization and CNC routing layouts for copper and aluminum fabrication, reducing fabrication scrap and material waste by 20%.</li>
-                <li>Approved realistic 3D visual content and technical product catalogs using 3ds Max.</li>
-              </ul>
-            </div>
-
-            <div className="glass-panel stagger-3" style={{ padding: '1.5rem 2rem' }}>
-              <h3 style={{ fontSize: '1.6rem', color: '#fff', marginBottom: '0.2rem' }}>Military Service</h3>
-              <p style={{ fontSize: '1rem', color: 'var(--text-secondary)' }}>
-                Egyptian Armed Forces | March 2020 – July 2021
-              </p>
-            </div>
-
-            <div className="glass-panel stagger-4" style={{ padding: '2rem' }}>
-              <h3 style={{ fontSize: '1.6rem', color: '#fff', marginBottom: '0.5rem' }}>Accountant & Data Analyst</h3>
-              <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
-                Rihana for Agriculture Investment | Dec 2018 – Feb 2020
-              </p>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: 'var(--text-secondary)', paddingLeft: '1rem', listStyleType: 'circle' }}>
-                <li>Analyzed financial data and prepared management reports using advanced Excel functions and data analysis techniques.</li>
-                <li>Structured and consolidated complex multi-file datasets, performing extensive data cleaning to improve data accuracy and consistency.</li>
-              </ul>
-            </div>
-          </div>
-
+          <ul style={{ color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <li><strong style={{ color: '#fff' }}>Arabic:</strong> Native</li>
+            <li><strong style={{ color: '#fff' }}>English:</strong> Very Good</li>
+            <li><strong style={{ color: '#fff' }}>French:</strong> Familiar</li>
+          </ul>
         </div>
       </div>
+
+      <style>{`
+        .timeline { position: relative; display: flex; flex-direction: column; gap: 2rem; }
+        .timeline::before {
+          content: ''; position: absolute; top: 8px; bottom: 8px; left: 219px; width: 2px;
+          background: linear-gradient(var(--accent-gold), rgba(212,175,55,0.12));
+        }
+        .timeline-item { position: relative; display: grid; grid-template-columns: 190px 1fr; gap: 60px; }
+        .timeline-item::before {
+          content: ''; position: absolute; left: 212px; top: 34px; width: 16px; height: 16px;
+          border-radius: 50%; background: var(--accent-gold);
+          box-shadow: 0 0 0 6px rgba(212,175,55,0.16);
+        }
+        .timeline-item:first-child::before {
+          animation: timelinePulse 1.8s ease-in-out infinite;
+        }
+        @keyframes timelinePulse {
+          0%, 100% {
+            opacity: 1;
+            box-shadow: 0 0 0 6px rgba(212,175,55,0.28), 0 0 18px rgba(212,175,55,0.9);
+          }
+          50% {
+            opacity: 0.35;
+            box-shadow: 0 0 0 2px rgba(212,175,55,0.08), 0 0 2px rgba(212,175,55,0.2);
+          }
+        }
+        .timeline-when {
+          color: var(--accent-gold); font-size: 0.85rem; font-weight: 600;
+          letter-spacing: 0.12em; text-transform: uppercase; padding-top: 2rem; text-align: right;
+        }
+        .timeline-card { padding: 2rem; }
+        .timeline-card.current {
+          border: 1px solid var(--accent-gold);
+          background: rgba(212, 175, 55, 0.05);
+        }
+        .timeline-card h3 { font-size: 1.6rem; color: #fff; margin-bottom: 0.5rem; }
+        .timeline-card.current h3 { font-size: 1.8rem; }
+        .timeline-place { color: var(--accent-gold); font-weight: 500; margin-bottom: 1rem; }
+        .timeline-card ul {
+          display: flex; flex-direction: column; gap: 1rem;
+          color: var(--text-secondary); padding-left: 1rem; list-style-type: circle;
+        }
+        @media (max-width: 768px) {
+          .timeline::before { left: 7px; }
+          .timeline-item { grid-template-columns: 1fr; gap: 0.75rem; padding-left: 2rem; }
+          .timeline-item::before { left: 0; top: 6px; }
+          .timeline-when { text-align: left; padding-top: 0; }
+        }
+      `}</style>
     </section>
   );
 };

@@ -1,17 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Briefcase, Pause, Play, X } from 'lucide-react';
+import { Briefcase, X } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 
 const Projects = () => {
-  const [paused, setPaused] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
-  // Because the list is 14 projects, duplicating it once for the infinite scroll is enough
-  const marqueeProjects = [...projects, ...projects];
-
-  // Dynamic calculation for animation duration based on project count so it doesn't run too fast
-  const animationDuration = `${projects.length * 4}s`;
 
   useEffect(() => {
     if (!selectedProject) return undefined;
@@ -47,42 +41,13 @@ const Projects = () => {
         </p>
       </div>
 
-      <div className="container" style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem' }}>
-        <button
-          type="button"
-          className="btn btn-secondary"
-          aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}
-          style={{ padding: '0.55rem 1rem', gap: '0.45rem', fontSize: '0.9rem' }}
-        >
-          {paused ? <Play size={16} /> : <Pause size={16} />}
-          {paused ? 'Resume projects' : 'Pause projects'}
-        </button>
-      </div>
-
-      {/* Marquee Container */}
-      <div className="marquee-wrapper" style={{ width: '100%', overflow: 'hidden', position: 'relative' }}>
-
-        {/* Left and Right Fade Overlays */}
-        <div style={{ position: 'absolute', top: 0, left: 0, width: '150px', height: '100%', background: 'linear-gradient(to right, var(--bg-dark), transparent)', zIndex: 2, pointerEvents: 'none' }}></div>
-        <div style={{ position: 'absolute', top: 0, right: 0, width: '150px', height: '100%', background: 'linear-gradient(to left, var(--bg-dark), transparent)', zIndex: 2, pointerEvents: 'none' }}></div>
-
-        <div className="marquee-content" style={{
-          display: 'flex',
-          gap: '2rem',
-          width: 'max-content',
-          paddingLeft: '2rem',
-          animationDuration: animationDuration,
-          animationPlayState: paused || selectedProject ? 'paused' : 'running'
-        }}>
-          {marqueeProjects.map((project, index) => {
-            const isDuplicate = index >= projects.length;
+      <div className="container projects-grid">
+          {projects.map((project, index) => {
             return (
               <div
                 key={project.title + index}
-                aria-hidden={isDuplicate}
                 role="button"
-                tabIndex={isDuplicate ? -1 : 0}
+                tabIndex={0}
                 aria-label={`View details for ${project.title}`}
                 className="glass-panel project-card"
                 onClick={() => setSelectedProject(project)}
@@ -97,9 +62,7 @@ const Projects = () => {
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
-                  width: '350px',
-                  maxWidth: '85vw',
-                  flexShrink: 0,
+                  width: '100%',
                   cursor: 'pointer',
                   transition: 'transform 0.3s ease'
                 }}
@@ -107,7 +70,7 @@ const Projects = () => {
                 <div style={{ height: '200px', width: '100%', overflow: 'hidden', position: 'relative' }}>
                   <img
                     src={project.img}
-                    alt={isDuplicate ? '' : project.title}
+                    alt={project.title}
                     loading="lazy"
                     decoding="async"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -139,14 +102,10 @@ const Projects = () => {
                       </span>
                     ))}
                   </div>
-                  <span style={{ color: 'var(--accent-gold)', fontSize: '0.85rem', fontWeight: 600 }}>
-                    View project details
-                  </span>
                 </div>
               </div>
             );
           })}
-        </div>
       </div>
 
       {selectedProject && createPortal(
@@ -252,6 +211,19 @@ const Projects = () => {
         </div>,
         document.body
       )}
+      <style>{`
+        .projects-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 2rem;
+        }
+        @media (max-width: 1024px) {
+          .projects-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+          .projects-grid { grid-template-columns: 1fr; }
+        }
+      `}</style>
     </section>
   );
 };

@@ -36,10 +36,10 @@ const Hero = () => {
         <div className="animate-fade-in delay-200" style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
           <div style={{
             position: 'absolute',
-            width: '350px',
-            height: '350px',
-            background: 'var(--accent-gold-glow)',
-            filter: 'blur(100px)',
+            width: '230px',
+            height: '230px',
+            background: 'rgba(212, 175, 55, 0.16)',
+            filter: 'blur(80px)',
             borderRadius: '50%',
             zIndex: 0
           }}></div>

@@ -131,7 +131,7 @@ const Gallery = () => {
                       preload="metadata"
                       muted
                       playsInline
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      style={{ width: '100%', height: '100%', objectFit: 'contain', background: 'rgba(0,0,0,0.35)' }}
                     />
                     <span aria-hidden="true" style={{
                       position: 'absolute', top: '1rem', right: '1rem',
@@ -149,7 +149,7 @@ const Gallery = () => {
                     alt={item.title}
                     loading="lazy"
                     decoding="async"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain', background: 'rgba(0,0,0,0.35)', transition: 'transform 0.5s ease' }}
                     onMouseOver={e => e.currentTarget.style.transform = 'scale(1.08)'}
                     onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'}
                   />

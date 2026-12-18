@@ -1,53 +1,66 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
+// Dark starry sky background for the whole page.
 const Scene3D = () => {
-  return (
-    <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-      {/* Pure CSS Glowing Orbs for Zero Scroll Lag */}
-      <div className="orb orb-1"></div>
-      <div className="orb orb-2"></div>
-      <div className="orb orb-3"></div>
-      
-      <style>{`
-        .orb {
-          position: absolute;
-          border-radius: 50%;
-          filter: blur(90px);
-          animation: floatOrb 20s infinite alternate ease-in-out;
-          will-change: transform;
-        }
-        .orb-1 {
-          width: 400px;
-          height: 400px;
-          background: rgba(212, 175, 55, 0.25); /* Gold glow */
-          top: -100px;
-          left: -100px;
-          animation-delay: 0s;
-        }
-        .orb-2 {
-          width: 500px;
-          height: 500px;
-          background: rgba(59, 130, 246, 0.15); /* Soft Blue glow */
-          bottom: -150px;
-          right: -100px;
-          animation-delay: -7s;
-        }
-        .orb-3 {
-          width: 300px;
-          height: 300px;
-          background: rgba(255, 255, 255, 0.1);
-          top: 30%;
-          left: 50%;
-          animation-delay: -14s;
-        }
+  const canvasRef = useRef(null);
 
-        @keyframes floatOrb {
-          0% { transform: translate(0, 0) scale(1); }
-          50% { transform: translate(50px, 80px) scale(1.1); }
-          100% { transform: translate(-30px, 40px) scale(0.9); }
-        }
-      `}</style>
-    </div>
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let raf;
+    let stars = [];
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(420, Math.floor((canvas.width * canvas.height) / 4500));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.3,
+        a: Math.random() * 0.7 + 0.25,
+        tw: Math.random() * Math.PI * 2,
+        gold: Math.random() < 0.35,
+      }));
+    };
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        const alpha = s.a * (0.75 + 0.25 * Math.sin(t / 900 + s.tw));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.gold
+          ? `rgba(232, 199, 102, ${alpha})`
+          : `rgba(255, 255, 255, ${alpha})`;
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    };
+
+    resize();
+    raf = requestAnimationFrame(draw);
+    window.addEventListener('resize', resize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: -1,
+        pointerEvents: 'none',
+        background:
+          'radial-gradient(ellipse at 70% 20%, rgba(232,199,102,0.08), transparent 55%), radial-gradient(ellipse at 20% 80%, rgba(80,100,180,0.07), transparent 55%), #030304',
+      }}
+    />
   );
 };
 
