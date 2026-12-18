@@ -34,7 +34,7 @@ const Navbar = () => {
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 
         <a href="#home" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-          <img src={logoPic} alt="Ahmed Abdelaziz logo" style={{ width: '45px', height: '45px', borderRadius: '8px', objectFit: 'cover', border: '1px solid rgba(255,255,255,0.1)' }} />
+          <img src={logoPic} alt="Ahmed Abdelaziz logo" style={{ width: '54px', height: '54px', objectFit: 'contain' }} />
         </a>
 
         <div style={{ display: 'none' }} className="desktop-nav">
